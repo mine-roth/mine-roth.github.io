@@ -1,1 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="monetag" content="6632d19823ab685bc21c684e053ca462">
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="../../css/app.css">
+    <style>
+        body {
+            background-color: whitesmoke;
+            background-image: url('../../res/bg.jpg');
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+        
+        @keyframes shine {
+            0% {
+                transform: scale(1,1);
+                background-image: linear-gradient(darkblue, purple);
+            } 
+            50% {
+                transform: scale(1.2,1.2);
+                background-image: linear-gradient(purple,darkblue);
+            }
+            100% {
+                transform: scale(1,1);
+                background-image: linear-gradient(darkblue, purple);
+            }
+        }        
 
+        #tapper {
+            position: absolute;
+            left: -63px;
+            top: -63px;
+            background-color: darkblue;
+            animation-name: shine;
+            animation-iteration-count: infinite;
+            animation-duration: 1.5s;
+            animation-play-state: running;
+            border: none;
+            border-radius: 50%;
+            width: 130px;
+            height: 130px;
+            color: white;
+            font-size: 20px;
+            letter-spacing: 5px;
+        }
+
+        #tapper::after {
+            border: 2px solid darkblue;
+            content: "TAP";
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 150px;
+            height: 150px;
+            position: absolute;
+            left: -9%;
+            top: -10%;
+            border-radius: 50%;
+            transition-duration: 0.5s;
+        }
+
+        #tapper:active {
+            filter: invert(1);
+        }
+
+        #ad-link{
+            position: absolute;
+        }
+
+        .tap-box {
+            width: 100%;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ind {
+            position: absolute;
+            bottom: 70px;
+            text-align: center;
+            width: 90%;
+            color: gray;
+        }
+
+        .roth-ind div {
+            background-color: #161616;
+            padding: 5px 20px;
+            text-align: center;
+            border-radius: 10px;
+        }
+        .roth-ind {
+            position: fixed;
+            bottom: 20px;
+            width: 90%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+    <title>Mine Roth</title>
+</head>
+<body>
+    <div class="tap-box">
+        <a id="ad-link" href="" target="_blank">
+            <button id="tapper"></button>
+        </a>
+    </div>
+    
+    <div class="roth-ind">
+        <div>
+            <img src="../../res/icons/roth.png" width="20px">
+            <span id="roth-disp">Roth: 0 P 0</span>
+        </div>
+    </div>
+    <span id="init" class="sticker ind">Tap & Interact with Ads.</span>
+    <script type="module" src="script.js"></script>
+</body>
+</html>
